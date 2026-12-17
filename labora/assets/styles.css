@@ -1,0 +1,498 @@
+#plux {
+  --ink: #192433;
+  --muted: #526177;
+  --blue: #1856b5;
+  --line: #dce2ea;
+  --tint: #edf4ff;
+  color: var(--ink);
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+  max-width: 1400px;
+  margin: 20px auto;
+  padding: 0 18px 48px;
+  text-align: left;
+}
+#plux * {
+  box-sizing: border-box;
+}
+#plux :is(.head, .summary, .actions, .panelhead, .query-entry, .terms, .meta, .profiles) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#plux .head,
+#plux .summary {
+  justify-content: space-between;
+  margin: 14px 0;
+}
+#plux h1 {
+  font:
+    700 24px/1.25 system-ui,
+    sans-serif;
+  letter-spacing: -0.6px;
+  margin: 0;
+  color: var(--ink);
+}
+#plux :is(button, .linkbtn, input, select, summary) {
+  background: white;
+  border: 1px solid #c7d0de;
+  border-radius: 7px;
+  color: var(--ink);
+  font:
+    400 14px/20px system-ui,
+    sans-serif;
+  margin: 0;
+  padding: 8px 10px;
+  min-width: 0;
+}
+#plux :is(button, .linkbtn, summary, label) {
+  cursor: pointer;
+}
+#plux :is(button, .linkbtn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  white-space: normal;
+}
+#plux :is(button, .linkbtn, summary):hover {
+  background: #f2f5f9;
+  color: var(--blue);
+}
+#plux :focus-visible {
+  outline: 3px solid #75a8ff;
+  outline-offset: 1px;
+}
+#plux [data-action='original'] {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+#plux [data-action='add-term'] {
+  background: var(--blue);
+  color: white;
+  border-color: transparent;
+  padding-inline: 16px;
+}
+#plux [data-action='add-term']:hover {
+  background: #103e86;
+}
+#plux .toolbar {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 160px;
+  gap: 12px;
+  padding: 16px;
+  background: #f7f9fc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#plux .search-group {
+  grid-column: span 2;
+}
+#plux.planned .search-group {
+  grid-column: 1/-1;
+}
+#plux[hidden],
+#plux [hidden] {
+  display: none !important;
+}
+#plux label,
+#plux .filter-group > strong {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  min-width: 0;
+  margin: 0;
+}
+#plux .filter-group > strong {
+  margin-bottom: 4px;
+}
+#plux input,
+#plux select {
+  width: 100%;
+  height: 38px;
+  accent-color: var(--blue);
+}
+#plux :is(.toolbar, .profiles) label > :is(input, select) {
+  display: block;
+  margin-top: 4px;
+}
+#plux .query-entry input {
+  flex: 1;
+}
+#plux .query-entry select {
+  width: auto;
+}
+#plux .terms:not(:empty) {
+  margin-top: 8px;
+}
+#plux .term {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--tint);
+  border-radius: 6px;
+  padding-left: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#plux .term button {
+  padding: 3px 8px;
+  border: 0;
+  background: transparent;
+}
+#plux details {
+  position: relative;
+  min-width: 0;
+}
+#plux summary {
+  display: block;
+  list-style: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#plux summary::-webkit-details-marker {
+  display: none;
+}
+#plux summary::before {
+  content: '';
+  float: right;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  margin: 5px 4px 0 10px;
+}
+#plux details[open] > summary::before {
+  transform: rotate(225deg);
+  margin-top: 8px;
+}
+#plux .filter-options {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  max-height: min(420px, 55vh);
+  overflow: auto;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 6px 20px #142c501a;
+}
+#plux .filter-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#plux .filter-options label:hover {
+  background: #f4f7fa;
+}
+#plux .filter-options input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: none;
+}
+#plux .province-group > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 2px;
+}
+#plux .province-group > summary label {
+  font-weight: 600;
+}
+#plux .province-cities {
+  padding-left: 28px;
+}
+#plux .profile-menu {
+  grid-column: 1/-1;
+}
+#plux .profile-menu > summary {
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-weight: 500;
+}
+#plux .profiles {
+  align-items: end;
+  margin-top: 10px;
+}
+#plux .profiles label {
+  flex: 1 1 180px;
+}
+#plux [data-action='delete-profile'] {
+  color: #a12727;
+}
+#plux .profile-message:not(:empty) {
+  flex-basis: 100%;
+}
+#plux .summary,
+#plux .meta,
+#plux .profile-message {
+  font-size: 13px;
+  color: var(--muted);
+}
+#plux .summary button {
+  font-size: 13px;
+  padding: 5px 9px;
+  border-color: var(--line);
+}
+#plux .summary b {
+  font-variant-numeric: tabular-nums;
+  background: #eef1f6;
+  padding: 0 6px;
+  border-radius: 8px;
+}
+#plux .summary [aria-pressed='true'] {
+  color: var(--blue);
+  background: var(--tint);
+  border-color: #91b5ea;
+}
+#plux .layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+#plux .layout.open {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+#plux .list,
+#plux aside {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  align-self: start;
+  overflow: hidden;
+}
+#plux .list p {
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}
+#plux .result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+}
+#plux .result > div:first-child {
+  min-width: 0;
+}
+#plux .result + .result {
+  border-top: 1px solid var(--line);
+}
+#plux .result:hover {
+  background: #f8fafc;
+}
+#plux .result.is-open {
+  background: var(--tint);
+  box-shadow: inset 3px 0 var(--blue);
+}
+#plux .result h2 {
+  margin: 0 0 5px;
+  font:
+    600 16px/1.35 system-ui,
+    sans-serif;
+  color: var(--ink);
+}
+#plux .result h2 button {
+  display: inline;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  background: none;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+#plux .result h2 button:hover {
+  text-decoration: underline;
+}
+#plux .badge-new {
+  display: inline-block;
+  background: #e4f5ea;
+  color: #166537;
+  font:
+    500 12px/20px system-ui,
+    sans-serif;
+  border-radius: 5px;
+  padding: 0 6px;
+  margin-left: 8px;
+}
+#plux .meta {
+  gap: 4px 12px;
+  overflow-wrap: anywhere;
+}
+#plux .meta strong,
+#plux .meta time {
+  color: #33445b;
+  font-weight: 500;
+}
+#plux .housing > summary {
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  color: var(--blue);
+  font-size: 13px;
+  background: transparent;
+}
+#plux .housing[open] {
+  flex-basis: 100%;
+}
+#plux .housing .actions {
+  gap: 6px 12px;
+  margin: 4px 0;
+  justify-content: flex-start;
+}
+#plux .housing a,
+#plux .directions {
+  color: var(--blue);
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#plux .housing .travel-time {
+  display: inline-block;
+}
+#plux .result .actions {
+  flex: none;
+  gap: 2px;
+}
+#plux .icon {
+  border: 0;
+  padding: 8px;
+  color: var(--muted);
+  background: transparent;
+}
+#plux .icon:hover {
+  background: #e5edf8;
+}
+#plux .icon[aria-pressed='true'] {
+  color: #986000;
+}
+#plux .icon[aria-pressed='true'] svg {
+  fill: #ffce55;
+}
+#plux aside {
+  position: sticky;
+  top: 10px;
+  height: calc(100vh - 20px);
+  display: flex;
+  flex-direction: column;
+}
+#plux aside[hidden] {
+  display: none;
+}
+#plux .panelhead {
+  flex-wrap: nowrap;
+  gap: 2px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+#plux .panelhead strong {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-left: 6px;
+}
+#plux .panelhead button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+#plux iframe {
+  border: 0;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 850px) {
+  #plux .layout.open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #plux aside {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483640;
+    height: 100dvh;
+    border-radius: 0;
+  }
+}
+@media (max-width: 680px) {
+  #plux {
+    padding: 0 10px 24px;
+  }
+  #plux .toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px;
+    gap: 10px;
+  }
+  #plux .toolbar .filter-group {
+    grid-column: 1/-1;
+  }
+  #plux .toolbar > label:last-of-type {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  #plux .toolbar > label:first-of-type {
+    grid-row: 2;
+  }
+  #plux .query-entry input {
+    flex-basis: 100%;
+  }
+  #plux .query-entry select {
+    flex: 1;
+  }
+  #plux .result {
+    display: block;
+    padding: 12px;
+  }
+  #plux .result .actions {
+    margin-top: 4px;
+    justify-content: flex-end;
+  }
+}
+#plux .toast-stack {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: calc(100vw - 36px);
+}
+#plux .toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #192433;
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px #0003;
+}
+#plux .toast button {
+  flex-shrink: 0;
+  color: #1856b5;
+}

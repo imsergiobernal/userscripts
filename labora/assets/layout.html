@@ -1,0 +1,127 @@
+<div class="head">
+  <h1></h1>
+  <div class="actions">
+    <button type="button" data-action="original">Ver página original</button>
+    <a class="linkbtn" data-search>Nueva búsqueda</a>
+  </div>
+</div>
+<div class="toolbar">
+  <div class="filter-group search-group">
+    <strong>Buscar</strong>
+    <div class="query-entry">
+      <input type="search" data-query aria-label="Palabra o expresión" />
+      <select data-query-mode aria-label="Propósito de la búsqueda">
+        <option value="include">Incluir</option>
+        <option value="exclude">Excluir</option>
+      </select>
+      <button type="button" data-action="add-term">Añadir</button>
+    </div>
+    <div class="terms" data-terms aria-live="polite"></div>
+  </div>
+  <label data-published>
+    Publicado desde
+    <input type="date" data-filter="date" />
+  </label>
+  <div class="filter-group">
+    <strong data-area></strong>
+    <details>
+      <summary data-city-summary>Todas</summary>
+      <div class="filter-options" data-cities></div>
+    </details>
+  </div>
+  <div class="filter-group">
+    <strong>Mostrar</strong>
+    <details>
+      <summary data-view-summary></summary>
+      <div class="filter-options">
+        <label><input type="checkbox" data-filter="view" value="active" checked /></label>
+        <label>
+          <input type="checkbox" data-filter="view" value="unvisited" />
+          Sin visitar
+        </label>
+        <label>
+          <input type="checkbox" data-filter="view" value="unavailable" />
+          No disponibles en esta búsqueda
+        </label>
+        <label><input type="checkbox" data-filter="view" value="favorites" /></label>
+        <label><input type="checkbox" data-filter="view" value="dismissed" /></label>
+      </div>
+    </details>
+  </div>
+  <label>
+    Ordenar
+    <select data-filter="sort"></select>
+  </label>
+  <details class="profile-menu">
+    <summary>Perfiles de búsqueda</summary>
+    <div class="profiles" aria-label="Perfiles de búsqueda">
+      <label>
+        Perfil de búsqueda
+        <select data-profile>
+          <option value="">Selecciona un perfil</option>
+        </select>
+      </label>
+      <button type="button" data-action="load-profile">Aplicar</button>
+      <label>
+        Nombre del perfil
+        <input type="text" data-profile-name maxlength="100" />
+      </label>
+      <button type="button" data-action="save-profile">Guardar o actualizar</button>
+      <button type="button" data-action="delete-profile">Eliminar perfil</button>
+      <span class="profile-message" data-profile-message role="status" aria-live="polite"></span>
+    </div>
+  </details>
+  <details class="profile-menu">
+    <summary>Domicilio y hora de llegada para Google Maps</summary>
+    <form class="profiles" data-home-form>
+      <label>
+        Dirección de salida
+        <input data-home type="text" placeholder="Calle, número y localidad" required />
+      </label>
+      <label>
+        Llegar el próximo lunes antes de las
+        <input type="time" data-arrival required />
+      </label>
+      <button type="submit">Guardar</button>
+      <button type="button" data-action="clear-home">Borrar domicilio</button>
+    </form>
+    <small>
+      La dirección se guarda en este navegador y se comparte con Google Maps al abrir «Cómo llegar».
+    </small>
+    <div role="status" data-home-message></div>
+  </details>
+</div>
+<div class="summary">
+  <span data-status role="status" aria-live="polite"></span>
+  <div class="actions">
+    <button type="button" data-action="view" data-view="favorites"><b data-favorites></b></button>
+    <button type="button" data-action="view" data-view="dismissed"><b data-dismissed></b></button>
+  </div>
+</div>
+<div class="layout">
+  <div class="list" data-list></div>
+  <aside hidden>
+    <div class="panelhead">
+      <strong data-panel-title></strong>
+      <button type="button" class="icon" data-action="find-open" data-icon="locate"></button>
+      <a
+        class="icon linkbtn"
+        data-panel-link
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Abrir en otra pestaña"
+        aria-label="Abrir en otra pestaña"
+        data-icon="external"
+      ></a>
+      <button
+        type="button"
+        class="icon"
+        data-action="close"
+        title="Cerrar detalle"
+        aria-label="Cerrar detalle"
+        data-icon="dismiss"
+      ></button>
+    </div>
+    <iframe></iframe>
+  </aside>
+</div>
